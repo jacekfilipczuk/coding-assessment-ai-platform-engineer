@@ -2,40 +2,13 @@
 
 import uvicorn
 import os
+import logging
 from fastapi import FastAPI
-from pydantic import BaseModel, Field
-from typing import List, Optional
-
+from typing import List
+from data_structures import ChatRequest, ChatResponse, Source
 # Import core RAG functions and data structures
 from rag_core import simulate_search, fetch_content, generate_answer, SearchResult
 
-# --- Pydantic Models for API Data Structure ---
-
-class Source(BaseModel):
-    """Model for a search result source provided to the user."""
-    title: str = Field(description="The title of the source document or article.")
-    url: str = Field(description="The URL to the original source.")
-    snippet: str = Field(description="The brief summary (snippet) used as context.")
-
-class ChatRequest(BaseModel):
-    """Model for the incoming user message."""
-    user_message: str = Field(description="The user's question or follow-up query.")
-    
-    # Simple state management for follow-ups
-    # This URL is expected to be passed back by the client if the user asks for details.
-    follow_up_url: Optional[str] = Field(
-        default=None,
-        description="Optional URL from a previous response if the user requests more detail."
-    )
-
-class ChatResponse(BaseModel):
-    """Model for the assistant's outgoing response."""
-    answer: str = Field(description="The LLM-generated summary or answer.")
-    sources: List[Source] = Field(description="The list of sources used to generate the answer.")
-    
-    # Metadata for the client to use in the next request
-    context_used: str = Field(description="Indicates if 'Search Snippets' or 'Detailed Content' was used.")
-    next_action_suggestion: str = Field(description="A suggestion for how the user can continue the conversation.")
 
 # --- FastAPI Setup ---
 app = FastAPI(
@@ -43,13 +16,15 @@ app = FastAPI(
     description="A RAG-powered API to answer employee questions on industry trends."
 )
 
-# api.py (cont.)
+logger = logging.getLogger("api_logger")
+logging.basicConfig(level=logging.INFO)
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_handler(request: ChatRequest):
     """
     Handles user queries, performing either a search or a detailed content fetch.
     """
+    logger.info(f"Received chat request: {request}")
     user_message = request.user_message
     follow_up_url = request.follow_up_url
 

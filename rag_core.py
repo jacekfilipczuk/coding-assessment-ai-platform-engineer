@@ -7,9 +7,13 @@ from dotenv import load_dotenv
 from fuzzywuzzy import fuzz
 from google import genai
 from google.genai.errors import APIError
+import logging
 
 # Load environment variables
 load_dotenv()
+# Configure the logger for this module
+logger = logging.getLogger(__name__) # Uses 'rag_core' as the logger name
+logger.setLevel(logging.DEBUG) # Sets the default level for this module to DEBUG
 
 # --- Mock Data Loading ---
 
@@ -19,7 +23,7 @@ try:
     with open(MOCK_DATA_PATH, 'r') as f:
         mock_data = json.load(f)
 except FileNotFoundError:
-    print(f"Error: {MOCK_DATA_PATH} not found. Please ensure it is in the project root.")
+    logger.error(f"Error: {MOCK_DATA_PATH} not found. Please ensure it is in the project root.")
     # Exit or raise error in production code
 
 # Global variables for mock data access
@@ -36,6 +40,7 @@ def simulate_search(query: str) -> List[SearchResult]:
     Simulates a search engine query by using fuzzy matching (WRatio) to find 
     the best corresponding mock query in mock_data.json.
     """
+    logger.info(f"Simulating search for query: {query}")
     fuzzy_threshold = 70  # Minimum score to consider a match valid
     if not MOCK_SEARCH_RESULTS:
         return []
@@ -62,13 +67,13 @@ def simulate_search(query: str) -> List[SearchResult]:
 
     # Check if the best match score exceeds the threshold
     if best_score < fuzzy_threshold:
-        print(f"DEBUG: No mock query matched '{query}' above the threshold ({fuzzy_threshold}). Highest score: {best_score}.")
+        logger.debug(f"No mock query matched '{query}' above the threshold ({fuzzy_threshold}). Highest score: {best_score}.")
         return []
 
     # Find the results block corresponding to the best matched query
     for result_block in MOCK_SEARCH_RESULTS:
         if result_block['query'] == best_match:
-            print(f"DEBUG: Matched query '{query}' to mock query '{best_match}' with score {best_score}.")
+            logger.debug(f"Matched query '{query}' to mock query '{best_match}' with score {best_score}.")
             results = [SearchResult(**r) for r in result_block['results']]
             return results
     
@@ -81,6 +86,7 @@ def fetch_content(url: str) -> Optional[str]:
     In a real system, this would involve a web scraping library (like BeautifulSoup) 
     and handling network requests.
     """
+    logger.info(f"Simulating content fetch for URL: {url}")
     # Look up the full content using the URL as the key
     content = MOCK_FULL_CONTENT.get(url)
     
@@ -88,7 +94,7 @@ def fetch_content(url: str) -> Optional[str]:
         return content
     else:
         # For URLs not explicitly in mock_full_content, return a generic message
-        print(f"Could not fetch detailed content for URL: {url}. (Simulated content not available for this source.)")
+        logger.debug(f"Could not fetch detailed content for URL: {url}. (Simulated content not available for this source.)")
         return None
     
 
@@ -96,11 +102,12 @@ def fetch_content(url: str) -> Optional[str]:
 if LLM_API_KEY:
     LLM_CLIENT = genai.Client(api_key=LLM_API_KEY)
 else:
-    print("Warning: LLM API key not found. LLM calls will fail.")
+    logger.warning("Warning: LLM API key not found. LLM calls will fail.")
     LLM_CLIENT = None
 
 def build_prompt_with_context(query: str, context: str, is_detailed: bool) -> str:
     """Constructs the prompt sent to the LLM."""
+    logger.info(f"Building prompt for query: {query} with is_detailed={is_detailed}")
     if is_detailed:
         instruction = (
             "You are an expert AI assistant for corporate training professionals. "
@@ -132,6 +139,7 @@ def generate_answer(query: str, context_objects: Union[List[SearchResult], str],
     """
     Sends the user query and retrieved context to the LLM for RAG.
     """
+    logger.info(f"Generating answer for query: {query} with is_detailed={is_detailed}")
     if not LLM_CLIENT:
         return "LLM service is not configured. Please check your .env file."
 
