@@ -1,0 +1,9 @@
+# requirements.txt
+fastapi
+uvicorn[standard]
+pydantic
+requests
+python-dotenv
+fuzzywuzzy
+# LLM integration (Choose one)
+google-genai # Recommended for Gemini, if you prefer
