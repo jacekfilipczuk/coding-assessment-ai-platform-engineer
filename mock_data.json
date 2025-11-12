@@ -1,0 +1,75 @@
+{
+  "mock_search_results": [
+    {
+      "query": "AI applications corporate training 2025",
+      "results": [
+        {
+          "title": "How AI Is Shaping the Future of Corporate Training in 2025",
+          "url": "https://trainingindustry.com/articles/ai-future-corporate-training",
+          "snippet": "Explore how artificial intelligence is revolutionizing corporate learning with personalized training paths, real-time feedback, and adaptive learning systems for skill-gap closure."
+        },
+        {
+          "title": "Adaptive Learning Systems: A Deep Dive into AI's Role",
+          "url": "https://elearningguild.org/reports/adaptive-learning-ai-guide",
+          "snippet": "Detailed report on the architecture and efficacy of AI-driven adaptive systems, focusing on employee engagement and knowledge retention metrics."
+        },
+        {
+          "title": "The Rise of AI Co-Pilots for L&D Professionals",
+          "url": "https://hrexecutive.com/ai-copilots-lnd-efficiency",
+          "snippet": "AI co-pilots are automating content creation, assessment scoring, and personalized curriculum design, significantly boosting L&D team efficiency."
+        }
+      ]
+    },
+    {
+      "query": "new data privacy regulations corporate training",
+      "results": [
+        {
+          "title": "The Impact of EU's AI Act on Corporate Data Training Compliance",
+          "url": "https://globaldatacompliance.com/reports/eu-ai-act-training-impact",
+          "snippet": "The new EU AI Act imposes strict requirements on high-risk AI models, necessitating mandatory employee training on data governance and ethical AI use."
+        },
+        {
+          "title": "Mandatory CCPA and GDPR Training Updates for 2024",
+          "url": "https://dataprivacyweekly.com/articles/ccpa-gdpr-updates",
+          "snippet": "Summary of recent amendments to the California Consumer Privacy Act (CCPA) and GDPR that require immediate updates to employee data handling training modules."
+        },
+        {
+          "title": "Best Practices for Global Data Ethics Training",
+          "url": "https://ethicstech.org/guides/global-data-ethics",
+          "snippet": "Guidance on developing a unified global training program that covers diverse regional data privacy laws and ethical frameworks."
+        }
+      ]
+    },
+    {
+      "query": "Future of soft skills training",
+      "results": [
+        {
+          "title": "VR and AR for Immersive Soft Skills Development",
+          "url": "https://techtrainmag.com/vr-ar-soft-skills-future",
+          "snippet": "Virtual and Augmented Reality are being leveraged to simulate complex interpersonal scenarios, offering safe and repeatable practice for leadership and communication skills."
+        },
+        {
+          "title": "Microlearning for Continuous Soft Skill Reinforcement",
+          "url": "https://learningsolutionsmag.com/microlearning-soft-skills",
+          "snippet": "Short, frequent microlearning modules are replacing lengthy workshops to ensure continuous reinforcement of critical soft skills like emotional intelligence and conflict resolution."
+        },
+        {
+          "title": "Gamification in Leadership Training: Case Studies",
+          "url": "https://hr-strategy.com/case-studies/gamified-leadership",
+          "snippet": "Analysis of how gamified elements like badges, leaderboards, and collaborative challenges improve engagement in long-term leadership development programs."
+        },
+        {
+          "title": "Measuring the ROI of Soft Skills Training with NLP",
+          "url": "https://traininganalytics.org/nlp-soft-skills-roi",
+          "snippet": "Natural Language Processing (NLP) tools are now used to analyze communication in meetings and emails to provide quantitative metrics on soft skill improvement."
+        }
+      ]
+    }
+  ],
+  "mock_full_content": {
+    "https://trainingindustry.com/articles/ai-future-corporate-training": "AI will personalize corporate training by assessing individual skill gaps and preferred learning styles. The future involves **AI creating entire adaptive curriculum paths** in real-time, focusing only on the material an employee needs. This dramatically cuts training time and increases ROI. Key areas include real-time feedback on simulations and automated content updates. This shift moves L&D from content curation to **system orchestration**.",
+    "https://globaldatacompliance.com/reports/eu-ai-act-training-impact": "The EU's landmark **AI Act** introduces comprehensive legal frameworks for Artificial Intelligence. For corporate training, this means any company using 'high-risk' AI systems (e.g., in HR or critical infrastructure) must provide mandatory training on **data transparency, human oversight, and accountability**. Specifically, employees must be trained on how to document and report bias or discrimination stemming from the use of such systems. Failure to comply can result in fines up to 6% of global annual turnover.",
+    "https://techtrainmag.com/vr-ar-soft-skills-future": "Immersive technologies like **VR and AR** offer unmatched environments for practicing delicate soft skills. Trainees can repeatedly engage in challenging scenarios, such as managing a crisis or conducting a performance review, without real-world consequences. The systems provide **immediate, objective, and physiological feedback** (e.g., voice tone analysis, eye-tracking) that traditional role-playing cannot match. This is particularly effective for global teams where travel for in-person workshops is impractical.",
+    "https://dataprivacyweekly.com/articles/ccpa-gdpr-updates": "The 2024 updates to **CCPA and GDPR** focus heavily on employee training regarding **data subject access requests (DSARs)** and the **right to erasure**. Employee training must specifically cover internal procedures for verifying DSAR identity and completing requests within mandated timelines (e.g., 30 days for GDPR). The key training challenge is ensuring non-technical staff understand data flow and storage obligations."
+  }
+}
